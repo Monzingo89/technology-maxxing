@@ -6,8 +6,9 @@ deployment and does not change Firebase rules, authentication, or learning data.
 
 ## Daily publishing
 
-The existing ChatGPT daily briefing task is the scheduler. Its approved job is
-to research primary sources, add a dated briefing to
+The intended scheduler is the existing ChatGPT daily briefing task. Publication
+is staged and must not be enabled until the user approves the production change.
+After approval, its job is to research primary sources, add a dated briefing to
 `public/ai-daily/briefings.json` through the connected GitHub tool, and preserve
 previous entries. It should add at most seven updates and one to three concrete
 experiments. An uneventful day can have zero new experiments. The source JSON is
@@ -44,6 +45,9 @@ Email delivery is not implemented by the public page. The Gmail connection
 required reauthentication at setup; the email part of the workflow must remain
 disabled until the connection is restored and a delivery test succeeds. The
 requested recipient and schedule belong in the private task, not public JSON.
+
+The existing ChatGPT task is unchanged while production publication is pending.
+`docs/AI-DAILY-AUTOMATION.md` contains the prepared content-update instructions.
 
 ## Verification
 
