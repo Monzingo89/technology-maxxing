@@ -21,6 +21,7 @@ import {
   type TopicVideo,
   type VideoJob,
 } from "../services/videos";
+import { mergeVideoFeed } from "../services/videoFeedOrder";
 import TopicVideoControls from "./TopicVideoControls";
 import "./videos.css";
 const viewNumber = new Intl.NumberFormat("en", {
@@ -229,7 +230,7 @@ export default function VideoFeed({
   authReady = true,
   suspended = false,
   onFeedEnd,
-  featuredVideo,
+  featuredVideos = [],
 }: {
   owner: boolean;
   jobs: VideoJob[];
@@ -237,15 +238,13 @@ export default function VideoFeed({
   authReady?: boolean;
   suspended?: boolean;
   onFeedEnd?: () => void;
-  featuredVideo?: TopicVideo;
+  featuredVideos?: readonly TopicVideo[];
 }) {
   const [remoteVideos, setRemoteVideos] = useState<TopicVideo[]>([]),
     [count, setCount] = useState(6),
     [loading, setLoading] = useState(!!db),
     [error, setError] = useState("");
-  const videos = featuredVideo
-    ? [featuredVideo, ...remoteVideos.filter((v) => v.topicId !== featuredVideo.topicId)]
-    : remoteVideos;
+  const videos = mergeVideoFeed(featuredVideos, remoteVideos);
   const hasMore = remoteVideos.length >= count;
   const feed = useRef<HTMLDivElement>(null),
     sentinel = useRef<HTMLDivElement>(null);
@@ -621,10 +620,11 @@ export default function VideoFeed({
             ].map(([id, name]) => (
               <article key={id}>
                 <h3>{name}</h3>
-                <TopicVideoControls
-                  topicId={id}
-                  job={jobs.find((j) => j.topicId === id)}
-                />
+                {featuredVideos.find((v) => v.topicId === id)?.watchUrl ? (
+                  <a href={featuredVideos.find((v) => v.topicId === id)?.watchUrl}>Watch in 60 seconds →</a>
+                ) : (
+                  <TopicVideoControls topicId={id} job={jobs.find((j) => j.topicId === id)} />
+                )}
               </article>
             ))}
           </div>

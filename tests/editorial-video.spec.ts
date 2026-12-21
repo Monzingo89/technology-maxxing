@@ -4,7 +4,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 
 test("the public feed features the narrated RAG lesson on mobile", async ({ page }) => {
   await page.goto("/#videos");
-  const slide = page.getByRole("article", { name: "RAG in 60 seconds, 59-second explanation" });
+  const slide = page.getByRole("article", { name: "RAG in 60 seconds, 59-second explanation", exact: true });
   const player = page.locator("video.video-shared-player");
   await expect(slide).toBeVisible();
   await slide.getByRole("button", { name: "Learn" }).click();
@@ -24,6 +24,6 @@ test("the standalone watch page plays inline and exposes the transcript", async 
   await expect.poll(() => player.evaluate((video: HTMLVideoElement) => video.duration)).toBeCloseTo(59, 1);
   await page.getByText("Read transcript", { exact: true }).click();
   await expect(page.getByRole("heading", { name: "0:30 · Metaphor" })).toBeVisible();
-  await expect(page.getByText(/Now imagine a librarian/)).toBeVisible();
+  await expect(page.getByText(/Imagine asking a librarian/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

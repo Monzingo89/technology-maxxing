@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { buildEditorialWatch } from "./editorial-watch.mjs";
 import { validateReviewedBanks } from "./assessment-banks.mjs";
 import { standardBanks } from "./standards-topics.mjs";
 import {
@@ -586,12 +587,19 @@ fs.writeFileSync(
     },
   }),
 );
+const watchRoutes = buildEditorialWatch({
+  episodes: readData("editorial-videos"),
+  out,
+  site: site.href,
+  knownIds: new Set(technologies.map((t) => t.id)),
+});
 const routes = [
   "",
   "learn/",
   "privacy-policy/",
   "terms-of-service/",
   ...technologies.map((t) => t.learnPath),
+  ...watchRoutes,
 ];
 fs.writeFileSync(
   path.join(out, "sitemap.xml"),

@@ -38,7 +38,7 @@ import {
 } from "firebase/firestore";
 import { db } from "./services/firebase";
 import { videoCall, type VideoJob } from "./services/videos";
-import { ragExplainer } from "./services/editorialVideos";
+import { editorialVideos, editorialVideosByTopic } from "./services/editorialVideos";
 import TopicVideoControls from "./components/TopicVideoControls";
 const VideoFeed = lazy(() => import("./components/VideoFeed"));
 const SupportVideos = lazy(() => import("./components/SupportVideos"));
@@ -1798,7 +1798,7 @@ export default function App() {
             </p>
           )}
           <VideoFeed
-            featuredVideo={ragExplainer}
+            featuredVideos={editorialVideos}
             suspended={mobileNavOpen}
             owner={videoOwner}
             jobs={videoJobs}
@@ -1943,8 +1943,8 @@ export default function App() {
                       )}
                     </button>
                   </div>
-                  {item.id === ragExplainer.topicId ? (
-                    <a href={ragExplainer.watchUrl}>Watch RAG in 60 seconds →</a>
+                  {editorialVideosByTopic.has(item.id) ? (
+                    <a href={editorialVideosByTopic.get(item.id)?.watchUrl}>Watch in 60 seconds →</a>
                   ) : videoOwner && (
                     <TopicVideoControls
                       topicId={item.id}
