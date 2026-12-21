@@ -1943,7 +1943,9 @@ export default function App() {
                       )}
                     </button>
                   </div>
-                  {videoOwner && (
+                  {item.id === ragExplainer.topicId ? (
+                    <a href={ragExplainer.watchUrl}>Watch RAG in 60 seconds →</a>
+                  ) : videoOwner && (
                     <TopicVideoControls
                       topicId={item.id}
                       job={videoJobs.find((j) => j.topicId === item.id)}
