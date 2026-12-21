@@ -17,3 +17,8 @@ export const editorialVideos: TopicVideo[] = manifest.map((episode) => {
   };
 });
 export const editorialVideosByTopic = new Map(editorialVideos.map((v) => [v.topicId, v]));
+for (const [index, episode] of manifest.entries()) {
+  if ("relatedTopicId" in episode && typeof episode.relatedTopicId === "string" && !editorialVideosByTopic.has(episode.relatedTopicId)) {
+    editorialVideosByTopic.set(episode.relatedTopicId, editorialVideos[index]);
+  }
+}

@@ -5,7 +5,7 @@ const manifest: Array<{ topicId: string; title: string; file: string; captionsFi
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test("ten curated topics appear once, including the remastered legacy titles", async ({ page }) => {
+test("curated topics appear once and keep audio unlocked when swiping", async ({ page }) => {
   await page.goto("/#videos");
   const feed = page.getByLabel("Swipeable video feed");
   for (const { title } of manifest) {
@@ -44,3 +44,9 @@ for (const { topicId, title, file, captionsFile } of manifest) {
     await expect(page.getByRole("heading", { name: "0:30 · Metaphor" })).toBeVisible();
   });
 }
+
+test("HTML and CSS share a lesson with links back to both catalog topics", async ({ page }) => {
+  await page.goto("/watch/html/");
+  await expect(page.getByRole("link", { name: "Explore this topic" })).toHaveAttribute("href","/learn/html/");
+  await expect(page.getByRole("link", { name: "Explore the companion topic" })).toHaveAttribute("href","/learn/css/");
+});

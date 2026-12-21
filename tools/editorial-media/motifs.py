@@ -65,6 +65,51 @@ def metaphor(d,slug,t,seq,card,bg,stroke,hi,low,box,line,dot,text,labels):
             dot(x,846,12,bg)
             line((x,865),(x,890+(4 if i==seq else 0)),col,7)
         line((115,914),(605,914),hi,4)
+    elif slug=='js':
+        box(115,787,153,134,bg,low,17)
+        d.rounded_rectangle((139,806,244,902),15,outline=stroke,width=3)
+        dot(191,853,30,hi);dot(191,853,22,bg);dot(191,853,14+1.5*drift,hi)
+        line((287,853),(439,853),stroke,3)
+        dot(290+140*((t*.58)%1),853,5,hi)
+        d.arc((471,797,582,907),185,355,fill=hi,width=5)
+        line((476,850),(476,881),hi,4);line((577,850),(577,881),hi,4)
+        line((465,881),(588,881),low,4);dot(527,893,7,hi)
+        if seq: d.arc((449,782,605,918),200,337,fill=stroke,width=3)
+    elif slug=='html':
+        box(105,788,227,128,bg,hi,10)
+        for x in range(124,312,18):line((x,803),(x,904),stroke,1)
+        for y in range(803,910,18):line((123,y),(312,y),stroke,1)
+        d.rectangle((139,819,299,890),outline=hi,width=3)
+        line((215,819),(215,868),hi,3);line((215,868),(299,868),hi,3)
+        box(395,792,221,122,bg,low,9)
+        d.polygon(((412,851),(505,801),(599,851)),outline=hi,width=4)
+        line((431,853),(431,902),low,3);line((582,853),(582,902),low,3)
+        line((431,902),(582,902),low,3)
+        box(485+int(drift*5 if seq==2 else 0),857,43,45,card,hi,5)
+    elif slug=='bash':
+        box(105,846,511,48,bg,low,17)
+        for x in range(121,612,26):dot(x,870,7,stroke)
+        for i,x in enumerate((152,330,508)):
+            box(x,801,68,48,card,hi if i==seq else low,7)
+            for j in range(2):line((x+11,816+j*11),(x+55,816+j*11),hi,2)
+        box(110+round(452*((t*.31)%1)),850,43,22,card,hi,5)
+        line((105,908),(616,908),stroke,3)
+    elif slug=='ts':
+        for i,x in enumerate((116,289,462)):
+            box(x,796+(4 if i!=seq else 0),135,117,bg,hi if i==seq else low,9)
+            d.polygon(((x+25,820),(x+90,820),(x+112,840),(x+112,880),(x+25,880)),outline=hi if i==seq else low,width=3)
+            dot(x+91,841,4,hi)
+            line((x+37,853),(x+72,853),low,3);line((x+37,866),(x+79,866),low,3)
+        if seq==2:line((542,882),(587,909),hi,4)
+    elif slug=='java':
+        box(137,786,446,132,bg,low,12)
+        for y in range(811,884,16):line((158,y),(562,y),stroke,2)
+        for i,x in enumerate((196,255,312,377,442,511)):
+            y=856-(i%3)*13+round(drift*3*(i//2==seq))
+            c=hi if i//2==seq else low
+            d.ellipse((x-11,y-6,x+11,y+8),fill=c)
+            line((x+9,y),(x+9,y-34),c,4)
+        line((159,891),(562,891),stroke,2)
     else:
         box(115,813,247,89,bg,hi,16)
         box(138,798,68,16,card,hi,5)

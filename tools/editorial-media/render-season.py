@@ -57,7 +57,7 @@ def episode(e):
         tech=k<3
         accents=['#76f7de','#a3bbff','#83deff','#b3ed9e','#a497fc','#facc83','#95d9fe','#aeeec9','#79e6fa','#efaebb']
         if tech:
-            palette=('#091522','#12243a','#294059',accents[ids.index(id)],'#f8fafc','#adbed2')
+            palette=('#091522','#12243a','#294059',accents[ids.index(id)%len(accents)],'#f8fafc','#adbed2')
         else: palette=('#241913','#38281e','#6b493a','#f8c278','#fff7eb','#edcbb1')
         bg,card,stroke,accent,fg,muted=palette
         im=Image.new('RGB',(W,H),bg);dr=ImageDraw.Draw(im)
@@ -101,7 +101,7 @@ def episode(e):
         line((46,149),(674,149),stroke,2)
         text(46,185,'01 / TECHNICAL' if tech else '02 / THE METAPHOR','m',24,accent)
         if tech:
-            name=e['name']
+            name=e.get('display',e['name'])
             fit(46,248,name,'h',[92,66,47,40],620,fg)
             text(50,358,'IN 60 SECONDS','m',24,accent)
         else:
@@ -125,7 +125,10 @@ def episode(e):
         else:
             text(360,620,'30s TECH  +  29s METAPHOR','m',20,muted,'mt')
         xlist=[52,266,480]; select=int(stage/1.22)%3
-        types=([[0,2,0],[1,1,5],[2,1,2],[2,1,5],[0,1,0],[0,1,0],[0,5,2],[2,1,2],[1,2,1],[2,1,5]][ids.index(id)] if tech else [3,4,5])
+        legacy_types=[[0,2,0],[1,1,5],[2,1,2],[2,1,5],[0,1,0],[0,1,0],[0,5,2],[2,1,2],[1,2,1],[2,1,5]]
+        new_types={'js':[0,1,5],'html':[0,4,1],'bash':[1,1,2],'ts':[0,5,1],'java':[0,1,2]}
+        ix=ids.index(id)
+        types=(new_types.get(id,legacy_types[ix%len(legacy_types)]) if tech else [3,4,5])
         if not tech:
             metaphor(dr,id,stage,seq,card,bg,stroke,accent,muted,box,line,dot,text,labels)
         else:
