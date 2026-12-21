@@ -35,6 +35,11 @@ const readData = (name) =>
   JSON.parse(fs.readFileSync(path.join(root, "data", `${name}.json`), "utf8"));
 const generated = readData("generated-technologies");
 const extensions = readData("technology-extensions");
+const editorialEpisodes = readData("editorial-videos");
+const editorialByTopic = new Map(editorialEpisodes.map(e => [e.topicId,e]));
+for (const e of editorialEpisodes)
+  if (e.relatedTopicId && !editorialByTopic.has(e.relatedTopicId)) editorialByTopic.set(e.relatedTopicId,e);
+
 for (const [id, url] of Object.entries(readData("base-documentation"))) {
   extensions[id] = {
     ...extensions[id],
@@ -489,7 +494,7 @@ const jsonLd = (value) =>
     .replaceAll("&", "\\u0026");
 function shell({ title, description, route, content, structured }) {
   const base = route === "learn/" ? "../" : "../../";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ee"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(absolute(route))}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(absolute(route))}"><meta name="twitter:card" content="summary"><link rel="icon" href="${base}space-icon.svg"><style>${styles}</style><script type="application/ld+json">${jsonLd(structured)}</script></head><body><header><a class="brand" href="${base}">AI Space<span aria-hidden="true"> ↗</span></a><nav aria-label="Main"><a href="${base}learn/">Knowledge library</a><a href="${base}library.html">Technology map</a><a href="${base}">AI Space home</a></nav></header><main>${content}</main><footer><p>AI Space · IoT library, AI topics, and timed assessments.</p><p>Based on the technology-maxxing repository. These learning notes are a maintained catalog, not a claim to describe the latest release. Consult linked primary documentation before relying on version-specific details.</p><a href="${base}#privacy">Privacy</a> · <a href="${base}#terms">Terms</a></footer></body></html>\n`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3ee"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${esc(absolute(route))}"><meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(absolute(route))}"><meta name="twitter:card" content="summary"><link rel="icon" href="${base}space-icon.svg"><style>${styles}</style><script type="application/ld+json">${jsonLd(structured)}</script></head><body><header><a class="brand" href="${base}">AI Space<span aria-hidden="true"> ↗</span></a><nav aria-label="Main"><a href="${base}learn/">Knowledge library</a><a href="${base}library.html">Technology map</a><a href="${base}videos/">60-second videos</a><a href="${base}">AI Space home</a></nav></header><main>${content}</main><footer><p>AI Space · IoT library, AI topics, and timed assessments.</p><p>Based on the technology-maxxing repository. These learning notes are a maintained catalog, not a claim to describe the latest release. Consult linked primary documentation before relying on version-specific details.</p><a href="${base}#privacy">Privacy</a> · <a href="${base}#terms">Terms</a></footer></body></html>\n`;
 }
 for (const technology of technologies) {
   const t = technology;
@@ -507,7 +512,11 @@ for (const technology of technologies) {
         : "";
     })
     .join("");
-  const content = `<p class="eyebrow">${esc(t.category)} / Knowledge library</p><h1>${esc(t.name)}</h1>${t.tag ? `<p class="lede">${esc(t.tag)}</p>` : ""}<p class="meta">${esc(t.born)}</p><h2>Why learn ${esc(t.name)}?</h2><p>${esc(t.why)}</p>${t.problemItSolves && t.problemItSolves !== t.why ? `<h2>The problem it solves</h2><p>${esc(t.problemItSolves)}</p>` : ""}<h2>Where it came from</h2><p>${esc(t.history)}</p>${t.historyNotes.length ? `<ul>${t.historyNotes.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>` : ""}${t.challenges.length ? `<h2>Build your understanding</h2><p>Work through these exercises in order. Try the task before opening a reference.</p><ol>${t.challenges.map((challenge) => `<li>${esc(challenge)}</li>`).join("")}</ol>` : ""}${t.practiceChallenges.length ? `<h2>More ways to practice</h2><div class="grid">${t.practiceChallenges.map((challenge) => `<article class="card"><small>Level ${esc(challenge.level)}</small><h3>${esc(challenge.title)}</h3><p>${esc(challenge.prompt)}</p></article>`).join("")}</div>` : ""}${t.docs.length ? `<h2>Documentation and sources</h2><ul>${t.docs.map((doc) => `<li><a href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${esc(doc.label)}</a> <small>(${esc(new URL(doc.url).hostname)})</small></li>`).join("")}</ul>` : ""}${t.latestChanges.length ? `<h2>Catalog research notes</h2><ul>${t.latestChanges.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>` : ""}${relatedGroups ? `<h2>Connect the ideas</h2>${relatedGroups}` : ""}<aside class="callout"><h2>Test your knowledge.</h2><p>Study this topic, then return to AI Space for a timed 5-question assessment and ELO tracking.</p><a href="../../">Take an assessment →</a></aside><p class="meta">Catalog source: <a href="https://github.com/Monzingo89/technology-maxxing">technology-maxxing</a>. This page reproduces the existing catalog’s learning material and source links.</p>`;
+  const video = editorialByTopic.get(t.id);
+  const linkedVideo = video
+    ? `<p><a href="${esc(new URL(absolute(`watch/${encodeURIComponent(video.topicId)}/`)).pathname)}">Watch ${esc(video.title)}</a></p>`
+    : "";
+  const content = `<p class="eyebrow">${esc(t.category)} / Knowledge library</p><h1>${esc(t.name)}</h1>${t.tag ? `<p class="lede">${esc(t.tag)}</p>` : ""}<p class="meta">${esc(t.born)}</p>${linkedVideo}<h2>Why learn ${esc(t.name)}?</h2><p>${esc(t.why)}</p>${t.problemItSolves && t.problemItSolves !== t.why ? `<h2>The problem it solves</h2><p>${esc(t.problemItSolves)}</p>` : ""}<h2>Where it came from</h2><p>${esc(t.history)}</p>${t.historyNotes.length ? `<ul>${t.historyNotes.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>` : ""}${t.challenges.length ? `<h2>Build your understanding</h2><p>Work through these exercises in order. Try the task before opening a reference.</p><ol>${t.challenges.map((challenge) => `<li>${esc(challenge)}</li>`).join("")}</ol>` : ""}${t.practiceChallenges.length ? `<h2>More ways to practice</h2><div class="grid">${t.practiceChallenges.map((challenge) => `<article class="card"><small>Level ${esc(challenge.level)}</small><h3>${esc(challenge.title)}</h3><p>${esc(challenge.prompt)}</p></article>`).join("")}</div>` : ""}${t.docs.length ? `<h2>Documentation and sources</h2><ul>${t.docs.map((doc) => `<li><a href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${esc(doc.label)}</a> <small>(${esc(new URL(doc.url).hostname)})</small></li>`).join("")}</ul>` : ""}${t.latestChanges.length ? `<h2>Catalog research notes</h2><ul>${t.latestChanges.map((note) => `<li>${esc(note)}</li>`).join("")}</ul>` : ""}${relatedGroups ? `<h2>Connect the ideas</h2>${relatedGroups}` : ""}<aside class="callout"><h2>Test your knowledge.</h2><p>Study this topic, then return to AI Space for a timed 5-question assessment and ELO tracking.</p><a href="../../">Take an assessment →</a></aside><p class="meta">Catalog source: <a href="https://github.com/Monzingo89/technology-maxxing">technology-maxxing</a>. This page reproduces the existing catalog’s learning material and source links.</p>`;
   const directory = path.join(out, "learn", t.id);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(
@@ -588,7 +597,7 @@ fs.writeFileSync(
   }),
 );
 const watchRoutes = buildEditorialWatch({
-  episodes: readData("editorial-videos"),
+  episodes: editorialEpisodes,
   out,
   site: site.href,
   knownIds: new Set(technologies.map((t) => t.id)),
@@ -607,7 +616,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(out, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${absolute("sitemap.xml")}\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: ${absolute("sitemap.xml")}\nSitemap: ${absolute("video-sitemap.xml")}\n`,
 );
 console.log(
   `Built ${technologies.length} knowledge pages, library index, sitemap, and public practice catalog for ${site.href}`,

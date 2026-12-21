@@ -2391,6 +2391,7 @@ export default function App() {
 
       <footer className="site-footer">
         <span>IoT · A free, not-for-profit learning project</span>
+        <a href={`${import.meta.env.BASE_URL}videos/`}>Video library</a>
         <nav aria-label="Legal">
           <a href="/privacy-policy/">Privacy Policy</a>
           <a href="/terms-of-service/">Terms of Service</a>

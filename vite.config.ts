@@ -10,7 +10,7 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
           const url = req.url?.split("?")[0];
-          if ((url?.startsWith("/learn/") && url.endsWith("/")) || /^\/watch\/[a-z0-9_]+\/$/.test(url ?? ""))
+          if ((url?.startsWith("/learn/") && url.endsWith("/")) || url === "/videos/" || /^\/watch\/[a-z0-9_]+\/$/.test(url ?? ""))
             req.url = url + "index.html";
           next();
         });
