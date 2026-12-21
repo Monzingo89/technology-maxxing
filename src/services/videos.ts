@@ -17,6 +17,8 @@ export type TopicVideo = {
   generated: boolean;
   duration: number;
   views?: number;
+  poster?: string;
+  watchUrl?: string;
 };
 export type VideoJob = {
   id: string;

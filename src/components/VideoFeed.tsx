@@ -94,20 +94,20 @@ function VideoSlide({
           {video.generated ? "AI-generated" : "Topic explanation"}
         </span>
         <h2>{video.title}</h2>
-        <span
+        {!video.watchUrl && <span
           className="video-views"
           aria-label={`${Math.max(0, video.views || 0)} views`}
         >
           {viewNumber.format(Math.max(0, video.views || 0))} Views
-        </span>
+        </span>}
         {failed && active && (
           <p role="alert">This video could not load. Try refreshing.</p>
         )}
         <a
           className="video-topic-link"
-          href={`learn/${encodeURIComponent(video.topicId)}/`}
-          aria-label={`Explore ${video.title}`}
-          title="Explore topic"
+          href={video.watchUrl ?? `learn/${encodeURIComponent(video.topicId)}/`}
+          aria-label={`${video.watchUrl ? "Open" : "Explore"} ${video.title}`}
+          title={video.watchUrl ? "Open video page" : "Explore topic"}
         >
           <ArrowUpRight size={20} aria-hidden="true" />
         </a>
@@ -229,6 +229,7 @@ export default function VideoFeed({
   authReady = true,
   suspended = false,
   onFeedEnd,
+  featuredVideo,
 }: {
   owner: boolean;
   jobs: VideoJob[];
@@ -236,11 +237,16 @@ export default function VideoFeed({
   authReady?: boolean;
   suspended?: boolean;
   onFeedEnd?: () => void;
+  featuredVideo?: TopicVideo;
 }) {
-  const [videos, setVideos] = useState<TopicVideo[]>([]),
+  const [remoteVideos, setRemoteVideos] = useState<TopicVideo[]>([]),
     [count, setCount] = useState(6),
     [loading, setLoading] = useState(!!db),
     [error, setError] = useState("");
+  const videos = featuredVideo
+    ? [featuredVideo, ...remoteVideos.filter((v) => v.topicId !== featuredVideo.topicId)]
+    : remoteVideos;
+  const hasMore = remoteVideos.length >= count;
   const feed = useRef<HTMLDivElement>(null),
     sentinel = useRef<HTMLDivElement>(null);
   const endHandled = useRef(false);
@@ -278,7 +284,7 @@ export default function VideoFeed({
   const reportedViews = useRef(new Set<string>());
   useEffect(() => {
     const id = activeVideo?.topicId;
-    if (!id) return;
+    if (!id || activeVideo?.watchUrl) return;
     let watched = 0,
       lastTime = -1;
     // Sample actual advancing playback, not currentTime: seeking, buffering,
@@ -309,7 +315,7 @@ export default function VideoFeed({
       }
     }, 250);
     return () => window.clearInterval(timer);
-  }, [activeVideo?.topicId, inView, suspended, owner, manage]);
+  }, [activeVideo?.topicId, activeVideo?.watchUrl, inView, suspended, owner, manage]);
   const activate = useCallback((id: string) => {
     if (selectedRef.current === id) return;
     selectedRef.current = id;
@@ -402,7 +408,7 @@ export default function VideoFeed({
         limit(count),
       ),
       (snapshot) => {
-        setVideos(snapshot.docs.map((d) => d.data() as TopicVideo));
+        setRemoteVideos(snapshot.docs.map((d) => d.data() as TopicVideo));
         setLoading(false);
         setError("");
       },
@@ -415,14 +421,14 @@ export default function VideoFeed({
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting && !loading && videos.length >= count)
+        if (entries[0].isIntersecting && !loading && hasMore)
           setCount((n) => n + 6);
       },
       { root: feed.current, rootMargin: "400px" },
     );
     if (sentinel.current) observer.observe(sentinel.current);
     return () => observer.disconnect();
-  }, [loading, videos.length, count]);
+  }, [loading, hasMore]);
   useEffect(() => {
     // Prefetching and finishing are separate: never redirect while the last
     // video is still being watched, or while auth/data is loading or unavailable.
@@ -431,7 +437,7 @@ export default function VideoFeed({
       loading ||
       error ||
       !videos.length ||
-      videos.length >= count ||
+      hasMore ||
       !onFeedEnd
     )
       return;
@@ -446,7 +452,7 @@ export default function VideoFeed({
     );
     if (sentinel.current) observer.observe(sentinel.current);
     return () => observer.disconnect();
-  }, [authReady, signedIn, loading, error, videos.length, count, onFeedEnd]);
+  }, [authReady, signedIn, loading, error, videos.length, hasMore, onFeedEnd]);
   return (
     <section
       className={`video-page${videos.length && !manage ? " immersive-feed" : ""}`}
@@ -509,12 +515,13 @@ export default function VideoFeed({
           <div className="video-player-frame">
             <video
               ref={player}
-              className="video-shared-player"
+              className={`video-shared-player${activeVideo?.watchUrl ? " video-fit-portrait" : ""}`}
+              poster={activeVideo?.poster}
               src={activeVideo?.url}
               muted={!unlocked}
-              loop={videos.length >= count || activeVideo?.topicId !== videos.at(-1)?.topicId}
+              loop={hasMore || activeVideo?.topicId !== videos.at(-1)?.topicId}
               onEnded={() => {
-                if (authReady && !loading && !error && videos.length < count && activeVideo?.topicId === videos.at(-1)?.topicId)
+                if (authReady && !loading && !error && !hasMore && activeVideo?.topicId === videos.at(-1)?.topicId)
                   onFeedEnd?.();
               }}
               playsInline
@@ -578,12 +585,12 @@ export default function VideoFeed({
               ))}
               <div
                 ref={sentinel}
-                className={`video-feed-end${!loading && videos.length < count ? " video-feed-finished" : ""}`}
+                className={`video-feed-end${!loading && !hasMore ? " video-feed-finished" : ""}`}
                 role="status"
               >
                 {loading ? (
                   "Loading…"
-                ) : videos.length < count ? (
+                ) : !hasMore ? (
                     <>
                       <h2>You’re caught up.</h2>
                       <p>Help fund the next free explanation.</p>

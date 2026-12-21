@@ -38,6 +38,7 @@ import {
 } from "firebase/firestore";
 import { db } from "./services/firebase";
 import { videoCall, type VideoJob } from "./services/videos";
+import { ragExplainer } from "./services/editorialVideos";
 import TopicVideoControls from "./components/TopicVideoControls";
 const VideoFeed = lazy(() => import("./components/VideoFeed"));
 const SupportVideos = lazy(() => import("./components/SupportVideos"));
@@ -1797,6 +1798,7 @@ export default function App() {
             </p>
           )}
           <VideoFeed
+            featuredVideo={ragExplainer}
             suspended={mobileNavOpen}
             owner={videoOwner}
             jobs={videoJobs}
