@@ -1,7 +1,23 @@
+import { Capacitor } from "@capacitor/core";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
+import "./web-brand.css";
+
+if (!Capacitor.isNativePlatform()) {
+  const updateWebPalette = () => {
+    const path = window.location.pathname.replace(/\/+$/, "");
+    const view = window.location.hash.slice(1).split("?")[0];
+    const exclude =
+      /^\/(?:privacy-policy|terms-of-service|support|tech-tok-app)(?:\/|$)/.test(
+        path,
+      ) || /^(?:privacy|terms|support)$/.test(view);
+    document.documentElement.toggleAttribute("data-vcv-web", !exclude);
+  };
+  updateWebPalette();
+  window.addEventListener("hashchange", updateWebPalette);
+}
 class ErrorBoundary extends React.Component<
   { children: React.ReactNode },
   { error: boolean }
