@@ -1,23 +1,23 @@
 /* VCV web palette. No shared styles are applied to bundled Capacitor builds. */
 :root[data-vcv-web] {
-  --vcv-ink: #fbf8ef;
-  --vcv-muted: #c9c1b2;
-  --vcv-dark: #0a0908;
-  --vcv-chrome: #1a1713;
-  --vcv-border: rgba(230, 193, 121, 0.31);
-  --vcv-paper: #faf8f3;
-  --vcv-gold: #ecc986;
-  --vcv-gold-dark: #6f4a10;
-  --vcv-on-gold: #171007;
-  --vcv-metal: linear-gradient(135deg, #f5dfa6, #dfbe77 51%, #c69748);
-  --vcv-gloss: linear-gradient(145deg, #252119 0%, #151310 47%, #0e0d0c 100%);
+  --vcv-ink: #fafafa;
+  --vcv-muted: #c6c6c6;
+  --vcv-dark: #090a0b;
+  --vcv-chrome: #1b1d1e;
+  --vcv-border: rgba(215, 177, 60, 0.50);
+  --vcv-paper: #fff;
+  --vcv-gold: #f6d86f;
+  --vcv-gold-dark: #786600;
+  --vcv-on-gold: #202020;
+  --vcv-metal: linear-gradient(166deg,#fff4c3,#f6d86f 22%,#d7b13c 46%,#fff2aa 48%,#b89b24 55%,#ffe88b 90%);
+  --vcv-gloss: linear-gradient(117deg,transparent 0%,#ffffff1b 16%,transparent 39%),linear-gradient(180deg,#515759,#35393b 7%,#25282a 16%,#1e2021 39%,#08090a 48%,#030405 55%,#23272a 97%,#363a3c);
   background: var(--vcv-paper);
 }
 
 [data-vcv-web] body {
   background:
-    radial-gradient(ellipse at 83% 0%, #b77b3b20, transparent 33rem),
-    linear-gradient(180deg, #fbf8f1, #f3ede4);
+    radial-gradient(ellipse at 83% 0%, #f6d86f12, transparent 33rem),
+    linear-gradient(180deg, #fff, #fafafa);
 }
 
 [data-vcv-web]:has(.video-mode, .video-home) {
@@ -26,8 +26,8 @@
 
 [data-vcv-web] body:has(.video-mode, .video-home) {
   background:
-    radial-gradient(ellipse at 83% 0%, #b77b3b27, transparent 32rem),
-    radial-gradient(ellipse at 8% 18%, #e2bd6820, transparent 35rem),
+    radial-gradient(ellipse at 83% 0%, #d7b13c12, transparent 32rem),
+    radial-gradient(ellipse at 8% 18%, #f6d86f12, transparent 35rem),
     var(--vcv-dark);
 }
 
@@ -64,7 +64,7 @@
   border-color: var(--vcv-border);
   background: var(--vcv-gloss);
   box-shadow:
-    inset 0 1px #ffe4a719,
+    inset 0 1px #f6d86f19,
     0 14px 28px #0004;
 }
 
@@ -88,7 +88,7 @@
   border-color: var(--vcv-border);
   background: var(--vcv-gloss);
   box-shadow:
-    inset 0 1px #ffe4a71b,
+    inset 0 1px #f6d86f1b,
     0 24px 60px #0006;
 }
 
@@ -131,7 +131,7 @@
 [data-vcv-web] .video-overlay .video-topic-link,
 [data-vcv-web] .video-overlay summary {
   color: var(--vcv-ink);
-  background: #15110ddc;
+  background: #101112dc;
   border-color: var(--vcv-border);
 }
 
@@ -160,8 +160,8 @@
 
 [data-vcv-web] .mobile-navigation-primary button,
 [data-vcv-web] .mobile-navigation-heading button {
-  background: #eee6d8;
-  color: #251b10;
+  background: #f4f4f4;
+  color: #202020;
 }
 
 [data-vcv-web] .mobile-navigation [aria-current="page"] {
@@ -180,7 +180,7 @@
 }
 
 [data-vcv-web] .video-feed {
-  scrollbar-color: #8b6937 #171410;
+  scrollbar-color: #d7b13c #17191a;
 }
 
 [data-vcv-web] .video-learn-prompt {
@@ -211,4 +211,16 @@
   background: var(--vcv-gloss);
   border-color: var(--vcv-border);
   outline-color: var(--vcv-gold);
+}
+
+/* Native Avenir is available on Apple devices; this palette is web-only. */
+[data-vcv-web] body { font-family:"Avenir Next",Avenir,-apple-system,"Segoe UI",sans-serif; }
+[data-vcv-web] :not(.video-mode):not(:has(> .video-home)) > .site-header .brand { color:#303030; }
+[data-vcv-web] .mobile-navigation :is(a,button):focus-visible { outline:3px solid #786600; outline-offset:3px; }
+[data-vcv-web] .simple-app:not(.video-mode):not(:has(> .video-home)) > .site-header :is(a,button):focus-visible { outline-color:#786600; }
+[data-vcv-web] .video-feed :is(a,button,input,summary):focus-visible { outline-color:#f6d86f; }
+@media(forced-colors:active) {
+  [data-vcv-web] .site-header nav button.active,
+  [data-vcv-web] .site-header .auth-actions .signup-button,
+  [data-vcv-web] .video-home-actions .primary { background:ButtonFace;color:ButtonText;border:1px solid ButtonText;box-shadow:none; }
 }
