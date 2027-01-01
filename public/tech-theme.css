@@ -189,3 +189,12 @@ html[data-tech-web][data-theme=dark][data-tech-page=map] :is(.assess-actions but
 }
 @media(prefers-reduced-motion:reduce){html[data-tech-web] .tech-theme-toggle{transition:none}}
 @media(forced-colors:active){html[data-tech-web] .tech-theme-icon{background:none!important;-webkit-text-fill-color:ButtonText;color:ButtonText}}
+/* Existing library and assessment styles include hardcoded low-light text.
+   Override those only in dark web mode; retain semantic red/green status text. */
+html[data-tech-web][data-theme=dark] :is(.simple-app,.crash) p{color:var(--t-muted)}
+html[data-tech-web][data-theme=dark] .simple-app > .site-header .brand{color:var(--t-ink)}
+html[data-tech-web][data-theme=dark] .simple-app :is(.assessment-disclosure,.panel-head p,.search-field svg,.quota-card p){color:var(--t-muted)}
+html[data-tech-web][data-theme=dark] .simple-app > .site-header :is(a,button):focus-visible{outline-color:#e6e7e9}
+html[data-tech-web][data-theme=dark] .mobile-navigation :is(a,button):focus-visible{outline-color:#e6e7e9}
+html[data-tech-web][data-theme=dark] .video-feed :is(a,button,input,summary):focus-visible{outline-color:#e6e7e9}
+html[data-tech-web][data-theme=dark] :is(.simple-app .back-to-top,.simple-app .back-to-top:hover){background:var(--t-button);color:var(--t-on-button);border-color:var(--t-line)}
