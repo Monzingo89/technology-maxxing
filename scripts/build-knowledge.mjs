@@ -616,7 +616,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(out, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${absolute("sitemap.xml")}\nSitemap: ${absolute("video-sitemap.xml")}\n`,
+  `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /auth/\nDisallow: /login/\n\nUser-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /\n\nSitemap: ${absolute("sitemap.xml")}\nSitemap: ${absolute("video-sitemap.xml")}\n`,
 );
 console.log(
   `Built ${technologies.length} knowledge pages, library index, sitemap, and public practice catalog for ${site.href}`,

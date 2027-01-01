@@ -1,0 +1,13 @@
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+// Native/local/preview must have no instrumentation, including scripts.
+if (process.env.VERCEL_ENV !== 'production') { console.log('Public educational analytics disabled outside Vercel production'); process.exit(0); }
+const root=resolve('dist'); const base='https://tech.robertjmonzingo.com';
+const token=process.env.TECH_PUBLIC_POSTHOG_TOKEN||'',host=process.env.TECH_PUBLIC_POSTHOG_HOST||'';
+if(!/^phc_[A-Za-z0-9]+$/.test(token)||!['https://us.i.posthog.com','https://eu.i.posthog.com'].includes(host)){console.log('Public educational analytics disabled: missing config');process.exit(0);}
+const xml=readFileSync(resolve(root,'sitemap.xml'),'utf8');const paths=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).filter(v=>v.startsWith(base+'/')).map(v=>v.slice(base.length)).filter(p=>/^\/(?:learn|videos|watch)(?:\/[A-Za-z0-9_-]+)?\/$|^\/(?:learn|videos)\/$/.test(p));
+const eligible=[];for(const p of [...new Set(paths)].sort()){const file=resolve(root,p.slice(1),'index.html');if(!existsSync(file))continue;const html=readFileSync(file,'utf8');if(!html.includes(`rel="canonical" href="${base+p}"`)||!html.includes('</body>')||/<form(?:\s|>)/i.test(html)||/content="noindex/i.test(html))continue;eligible.push([p,file,html]);}
+const routes=eligible.map(x=>x[0]);writeFileSync(resolve(root,'tech-public-analytics-config.js'),`window.TECH_PUBLIC_ANALYTICS_CONFIG = ${JSON.stringify({token,host})};\n`);writeFileSync(resolve(root,'tech-public-analytics.js'),readFileSync(resolve('scripts/public-page-analytics.js')));
+const footer='<section aria-label="Privacy and page counts" style="margin:1rem auto;padding:1rem;max-width:75rem;font-size:.9rem"><p>Public educational pages may send one anonymous page count to PostHog; no cookies, replay, form data or persistent visitor IDs. PostHog processes request metadata for rotating anonymous counts. Browser privacy signals turn counting off.</p><button type="button" id="analytics-pref" aria-describedby="analytics-status" aria-pressed="false">Turn page counts off</button><p role="status" id="analytics-status"></p></section><script defer src="/tech-public-analytics-config.js"></script><script defer src="/tech-public-analytics.js"></script>';
+for(const [route,f,html] of eligible)writeFileSync(f,html.replace('</head>',`<meta name="referrer" content="no-referrer"><meta name="tech-public-analytics-path" content="${route}"></head>`).replace('</body>',footer+'</body>'));
+console.log(`Public educational analytics configured for ${routes.length} static pages (app/auth/form-free only)`);
