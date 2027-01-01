@@ -1347,6 +1347,7 @@ export default function App() {
               >
                 Home
               </button>
+              <a className="small-button" href="/ai-daily/">AI Daily</a>
               <button
                 className={view === "videos" ? "active" : ""}
                 onClick={() => setView("videos")}
@@ -1566,6 +1567,9 @@ export default function App() {
                 </button>
               ))}
             </div>
+            <a className="mobile-navigation-link" href="/ai-daily/" onClick={closeMobileNav}>
+              <CheckCircle2 size={19} aria-hidden="true" /> AI Daily
+            </a>
             <p className="mobile-navigation-group">DISCOVER & COMPARE</p>
             {(
               [

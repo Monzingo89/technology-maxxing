@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16T18:00:00Z",
+  "briefings": [
+    {
+      "date": "2026-12-16",
+      "summary": "From your December 16 briefing: specialized decision models, local browser generation and better coding-agent execution. Releases are dated December 15; exact publication times were not available, so strict 24-hour eligibility was not verified.",
+      "updates": [
+        {
+          "id": "nemotron-35-decision-release",
+          "title": "NVIDIA releases an open-weight decision model",
+          "action": "TRY",
+          "whatChanged": "Nemotron 3.5 Decision is an 8B model that scores choices for routing, tool selection and judging retrieved documents.",
+          "whyItMatters": "A specialized router or judge could reduce the work done by the larger models in your agent harness. Measure that benefit on your own tasks.",
+          "availability": "Weights and serving examples released. Apple Silicon compatibility and performance have not been verified here.",
+          "cost": "Self-hosting uses your own compute. Hosted provider pricing varies.",
+          "sources": [
+            {
+              "label": "NVIDIA announcement",
+              "url": "https://developer.nvidia.com/blog/?p=126405"
+            }
+          ],
+          "experiment": {
+            "id": "nemotron-35-routing-evaluation",
+            "title": "Evaluate a dedicated routing model",
+            "minutes": 30,
+            "steps": [
+              "Choose 20 representative harness requests and label which tool or model should handle each.",
+              "Check the published runtime requirements before selecting a local or hosted Nemotron deployment; do not assume the NVIDIA quantization runs on your Mac.",
+              "Compare routing accuracy, end-to-end latency and total cost with your current router. Record the actual results before adopting it."
+            ]
+          }
+        },
+        {
+          "id": "gemini-decision-2-release",
+          "title": "Google releases Gemini Decision 2",
+          "action": "TRY",
+          "whatChanged": "Gemini Decision 2 returns probability scores for fixed choices across text, images, audio, video and PDFs.",
+          "whyItMatters": "This is a candidate for choosing a tool, ranking retrieved passages or deciding whether to escalate a request in your harness.",
+          "availability": "Available through Google AI Studio, with enterprise access in public preview.",
+          "cost": "$0.10 per million input tokens with no output-token charge; a prototyping free tier is listed in the announcement.",
+          "sources": [
+            {
+              "label": "Google announcement",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+            }
+          ],
+          "experiment": {
+            "id": "gemini-decision-2-routing-evaluation",
+            "title": "Test local / cloud / retrieval-only routing",
+            "minutes": 20,
+            "steps": [
+              "Label 20 representative requests as local model, cloud model, or retrieval only.",
+              "Use the Decisions API playground to score those three choices using the same routing criteria for every request.",
+              "Compare decisions against your labels and your current router. Record accuracy, latency and estimated cost, including model escalation calls."
+            ]
+          }
+        },
+        {
+          "id": "diffusers-js-preview-release",
+          "title": "Hugging Face brings diffusion models into the browser",
+          "action": "TRY",
+          "whatChanged": "Diffusers.js runs supported image, video and music generation models locally through WebGPU.",
+          "whyItMatters": "The release includes M4 Max benchmarks, making it relevant to local creative tools on your Mac.",
+          "availability": "Open-source first preview. Only curated supported checkpoints are accepted; the first run can download several gigabytes.",
+          "cost": "No hosted inference API is needed for local generation. Your device provides compute; individual model licenses still apply.",
+          "sources": [
+            {
+              "label": "Hugging Face release and demo",
+              "url": "https://huggingface.co/blog/diffusersjs"
+            }
+          ],
+          "experiment": {
+            "id": "diffusers-js-m4-max-image",
+            "title": "Generate one image locally on your M4 Max",
+            "minutes": 20,
+            "steps": [
+              "Open the linked release, check browser and model requirements, then choose a small supported image demo.",
+              "Load the model and generate one image. Time the initial download separately from generation.",
+              "Repeat with the same prompt and seed. Note memory use and generation time before considering an integration."
+            ]
+          }
+        },
+        {
+          "id": "github-cloud-computer-use-release",
+          "title": "GitHub expands coding-agent testing and repair",
+          "action": "TRY",
+          "whatChanged": "Copilot cloud sessions add computer use, while Agent Merge can address human reviews, Copilot reviews and code-scanning alerts.",
+          "whyItMatters": "These capabilities are worth evaluating for a workflow that fixes a bug and provides visual evidence of the result.",
+          "availability": "Computer use is available on surfaces supporting cloud sessions. Agent Merge is available on paid Copilot plans.",
+          "cost": "Agent Merge usage is billed to the PR author. Computer-use pricing was not verified in the release.",
+          "sources": [
+            {
+              "label": "GitHub computer-use release",
+              "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+            },
+            {
+              "label": "Agent Merge changes",
+              "url": "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/"
+            }
+          ]
+        },
+        {
+          "id": "foundry-astra-63-availability",
+          "title": "GPT-6.3 Astra becomes broadly available in Foundry",
+          "action": "TRY",
+          "whatChanged": "Microsoft announces general availability for GPT-6.3 Astra in Foundry, subject to subscription availability.",
+          "whyItMatters": "Benchmark coding and analysis tasks against your existing Azure model before migrating a production workload.",
+          "availability": "Coding and reasoning features are available. Persistent mode and audio/video perception are coming soon in Foundry.",
+          "cost": "Published Global Standard short-context price: $8 input and $40 output per million tokens. Other deployment and context prices differ.",
+          "sources": [
+            {
+              "label": "Microsoft availability and pricing",
+              "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566"
+            }
+          ]
+        },
+        {
+          "id": "lyria-4-release",
+          "title": "Lyria 4 adds targeted music editing",
+          "action": "WATCH",
+          "whatChanged": "Google introduces section and instrument-stem editing that preserves other parts of a song.",
+          "whyItMatters": "Potentially useful for experimenting with soundtracks in your game prototypes.",
+          "availability": "Rolling out through Flow Music and AI Studio/API; Gemini app access is an eligible Ultra-subscriber early preview. API uploads currently support instruments only.",
+          "cost": "Pricing was not verified for this briefing.",
+          "sources": [
+            {
+              "label": "Google Lyria 4 announcement",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
