@@ -4,8 +4,10 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
 import "./web-brand.css";
+import { initializeWebTheme } from "./WebThemeToggle";
 
 if (!Capacitor.isNativePlatform()) {
+  initializeWebTheme();
   const updateWebPalette = () => {
     const path = window.location.pathname.replace(/\/+$/, "");
     const view = window.location.hash.slice(1).split("?")[0];

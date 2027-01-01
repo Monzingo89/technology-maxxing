@@ -40,6 +40,7 @@ import { db } from "./services/firebase";
 import { videoCall, type VideoJob } from "./services/videos";
 import { editorialVideos, editorialVideosByTopic } from "./services/editorialVideos";
 import TopicVideoControls from "./components/TopicVideoControls";
+import WebThemeToggle from "./WebThemeToggle";
 const VideoFeed = lazy(() => import("./components/VideoFeed"));
 const SupportVideos = lazy(() => import("./components/SupportVideos"));
 import {
@@ -1405,6 +1406,7 @@ export default function App() {
           )}
         </nav>
         <div className="account">
+          <WebThemeToggle />
           {user ? (
             <div className="account-menu">
               <button

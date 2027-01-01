@@ -59,7 +59,7 @@ export function buildEditorialWatch({ episodes, out, site, knownIds }) {
   const hubDescription = "Free, captioned videos about AI and software, with a technical explanation followed by an everyday analogy. Every clip has a transcript and sources.";
   const cards = entries.map(e => `<li><a href="${escape(new URL(e.watchUrl).pathname)}"><img src="${escape(new URL(e.thumbnailUrl).pathname)}" width="90" height="160" alt="" loading="lazy"><span><strong>${escape(e.title)}</strong><small>59 sec · Captions and transcript</small><span>${escape(e.description)}</span></span></a></li>`).join("\n");
   fs.writeFileSync(path.join(out,"videos","index.html"),`<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-tech-page="videos"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${hubTitle}</title><meta name="description" content="${escape(hubDescription)}">
 <link rel="canonical" href="${escape(hub)}"><meta property="og:type" content="website">
 <meta property="og:title" content="${hubTitle}"><meta property="og:description" content="${escape(hubDescription)}">
@@ -71,7 +71,7 @@ h1{font-size:clamp(2.2rem,8vw,4.3rem);letter-spacing:-.055em;line-height:1.05;ma
 ul{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
 li a{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;background:#122135;border:1px solid #29405b;border-radius:14px;height:100%;text-decoration:none}
 li a img{display:block;width:76px;height:auto;border-radius:8px;background:#09121e}li a span{display:block}strong{line-height:1.2}small{display:block;margin:3px 0 6px}li a span span{font-size:.88rem;color:#edf4fb}
-</style></head><body><main><nav aria-label="Technology Maxxing"><a href="${escape(root.pathname)}#videos">Swipeable feed</a><a href="${escape(new URL(absolute("learn/")).pathname)}">Knowledge library</a></nav>
+</style><link rel="stylesheet" href="/tech-theme.css"><script src="/tech-theme.js"></script></head><body><main><nav aria-label="Technology Maxxing"><a href="${escape(root.pathname)}#videos">Swipeable feed</a><a href="${escape(new URL(absolute("learn/")).pathname)}">Knowledge library</a><button type="button" class="tech-theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span aria-hidden="true" class="tech-theme-icon">◐</span><span class="tech-theme-label">Dark</span></button></nav>
 <h1>Technology in 60 seconds</h1><p>${escape(hubDescription)}</p><ul aria-label="Video lessons">${cards}</ul></main></body></html>\n`);
   fs.writeFileSync(path.join(out,"video-sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${entries.map(e=>`<url><loc>${escape(e.watchUrl)}</loc><video:video><video:thumbnail_loc>${escape(e.thumbnailUrl)}</video:thumbnail_loc><video:title>${escape(e.title)}</video:title><video:description>${escape(e.description)}</video:description><video:content_loc>${escape(e.contentUrl)}</video:content_loc><video:duration>${durationSeconds}</video:duration><video:publication_date>${e.publishedOn}</video:publication_date></video:video></url>`).join("\n")}\n</urlset>\n`);
   return ["videos/", ...routes];
