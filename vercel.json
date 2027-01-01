@@ -5,7 +5,33 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "rewrites": [
-    { "source": "/privacy-policy/", "destination": "/" },
-    { "source": "/terms-of-service/", "destination": "/" }
+    {
+      "source": "/privacy-policy/",
+      "destination": "/"
+    },
+    {
+      "source": "/terms-of-service/",
+      "destination": "/"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/tech-public-analytics-config.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/tech-public-analytics.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }
